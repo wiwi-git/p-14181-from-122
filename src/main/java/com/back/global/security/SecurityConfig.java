@@ -1,5 +1,6 @@
 package com.back.global.security;
 
+import com.back.global.rsData.RsData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -9,6 +10,7 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import tools.jackson.databind.ObjectMapper;
 
 @Configuration
 @RequiredArgsConstructor
@@ -16,7 +18,7 @@ public class SecurityConfig {
     private final CustomAuthenticationFilter customAuthenticationFilter;
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) {
+    public SecurityFilterChain filterChain(HttpSecurity http, ObjectMapper objectMapper) {
         http
                 .authorizeHttpRequests(
                         auth -> auth
@@ -55,13 +57,14 @@ public class SecurityConfig {
 
                                             response.setStatus(401);
                                             response.getWriter().write(
-                                                    """
-                                                            {
-                                                                 "resultCode": "401-1",
-                                                                 "msg": "로그인 후 이용해주세요."
-                                                            }
-                                                            """
+                                                    objectMapper.writeValueAsString(
+                                                            new RsData<Void>(
+                                                                    "401-1",
+                                                                    "로그인 후 이용해주세요."
+                                                            )
+                                                    )
                                             );
+
                                         }
                                 )
                                 .accessDeniedHandler(
@@ -70,12 +73,10 @@ public class SecurityConfig {
 
                                             response.setStatus(403);
                                             response.getWriter().write(
-                                                    """
-                                                            {
-                                                                 "resultCode": "403-1",
-                                                                 "msg": "권한이 없습니다."
-                                                            }
-                                                            """
+                                                objectMapper.writeValueAsString(new RsData<Void>(
+                                                        "403-1",
+                                                        "권한이 없습니다."
+                                                ))
                                             );
                                         }
                                 )
