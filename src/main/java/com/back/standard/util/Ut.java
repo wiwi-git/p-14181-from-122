@@ -1,9 +1,11 @@
 package com.back.standard.util;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ClaimsBuilder;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import tools.jackson.databind.ObjectMapper;
 
 import javax.crypto.SecretKey;
 import java.security.Key;
@@ -65,6 +67,24 @@ public class Ut {
                 );
             } catch (Exception e) {
                 return null;
+            }
+        }
+
+    }
+
+
+    public static class json {
+        private static final ObjectMapper mapper = new ObjectMapper();
+
+        public static String toString(Object value) {
+            return toString(value, null);
+        }
+
+        public static String toString(Object value, String defaultValue) {
+            try {
+                return mapper.writeValueAsString(value);
+            } catch (Exception e) {
+                return defaultValue;
             }
         }
     }
