@@ -40,12 +40,6 @@ public class CustomAuthenticationFilter extends OncePerRequestFilter {
             RsData<Void> rsData = e.getRsData();
             response.setContentType("application/json;charset=UTF-8");
             response.setStatus(rsData.statusCode());
-//            response.getWriter().write("""
-//                    {
-//                        "resultCode": "%s",
-//                        "msg": "%s"
-//                    }
-//                    """.formatted(rsData.resultCode(), rsData.msg()));
             response.getWriter().write(Ut.json.toString(rsData));
         }
     }

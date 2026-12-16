@@ -1,7 +1,5 @@
 package com.back.standard.util;
 
-import com.back.global.app.AppConfig;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ClaimsBuilder;
 import io.jsonwebtoken.Jwts;
@@ -72,7 +70,6 @@ public class Ut {
         }
 
     }
-
 
     public static class json {
         public static ObjectMapper objectMapper;
