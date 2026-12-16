@@ -1,5 +1,6 @@
 package com.back.standard.util;
 
+import com.back.global.app.AppConfig;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ClaimsBuilder;
@@ -74,7 +75,7 @@ public class Ut {
 
 
     public static class json {
-        private static final ObjectMapper mapper = new ObjectMapper();
+        public static ObjectMapper objectMapper;
 
         public static String toString(Object value) {
             return toString(value, null);
@@ -82,7 +83,7 @@ public class Ut {
 
         public static String toString(Object value, String defaultValue) {
             try {
-                return mapper.writeValueAsString(value);
+                return objectMapper.writeValueAsString(value);
             } catch (Exception e) {
                 return defaultValue;
             }
